@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cars Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>Cars Manager</h1>
+      <span id="count" class="muted" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <form id="searchForm" class="search" role="search">
+        <label class="sr-only" for="q">Search by brand or model</label>
+        <input type="search" id="q" placeholder="Search brand or model…" autocomplete="off">
+        <button type="submit">Search</button>
+        <button type="button" id="clearBtn" class="ghost">Clear</button>
+      </form>
+      <button type="button" id="addBtn" class="primary">+ Add car</button>
+    </section>
+
+    <div id="status" class="status" role="status" hidden></div>
+
+    <div class="table-wrap">
+      <table id="carsTable">
+        <thead>
+          <tr>
+            <th scope="col" data-key="id"><button type="button" class="sort">ID</button></th>
+            <th scope="col" data-key="brand"><button type="button" class="sort">Brand</button></th>
+            <th scope="col" data-key="model"><button type="button" class="sort">Model</button></th>
+            <th scope="col" data-key="year" class="num"><button type="button" class="sort">Year</button></th>
+            <th scope="col" data-key="color"><button type="button" class="sort">Color</button></th>
+            <th scope="col" data-key="fuel"><button type="button" class="sort">Fuel</button></th>
+            <th scope="col" data-key="mileage" class="num"><button type="button" class="sort">Mileage (km)</button></th>
+            <th scope="col" data-key="price" class="num"><button type="button" class="sort">Price (EUR)</button></th>
+            <th scope="col" class="actions-col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>No cars found.</p>
+    </div>
+  </main>
+
+  <!-- Add / edit form -->
+  <dialog id="carDialog" aria-labelledby="dialogTitle">
+    <form id="carForm" autocomplete="off">
+      <h2 id="dialogTitle">Add car</h2>
+
+      <div class="grid">
+        <label>Brand *
+          <input id="f-brand" name="brand" required maxlength="50">
+        </label>
+        <label>Model *
+          <input id="f-model" name="model" required maxlength="50">
+        </label>
+        <label>Production year *
+          <input id="f-year" name="year" type="number" required min="1886" step="1" inputmode="numeric">
+        </label>
+        <label>Color
+          <input id="f-color" name="color" maxlength="30">
+        </label>
+        <label>Fuel type *
+          <select id="f-fuel" name="fuel" required>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Hybrid</option>
+            <option>Electric</option>
+            <option>LPG</option>
+          </select>
+        </label>
+        <label>Mileage (km) *
+          <input id="f-mileage" name="mileage" type="number" required min="0" step="1" inputmode="numeric">
+        </label>
+        <label class="wide">Price (EUR) *
+          <input id="f-price" name="price" type="number" required min="0" max="99999999.99" step="0.01" inputmode="decimal">
+        </label>
+      </div>
+
+      <p id="formError" class="form-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="ghost">Cancel</button>
+        <button type="submit" id="saveBtn" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
