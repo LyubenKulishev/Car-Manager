@@ -4,7 +4,6 @@ Java application for managing a `cars` table in Microsoft SQL Server.
 Two front ends share the same database code (JDBC):
 
 - **Desktop** – Java Swing window with menu, table and forms
-- **Web** – browser page served by a built-in Java server (http://localhost:8080)
 
 Both support SELECT (with search), INSERT, UPDATE and DELETE.
 
